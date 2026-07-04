@@ -6,5 +6,4 @@ namespace AspNetCoreTodo.Data;
 public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : IdentityDbContext(options)
 {
   public DbSet<TodoItem> Items { get; set; }
-
 }
