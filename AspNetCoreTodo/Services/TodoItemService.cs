@@ -1,5 +1,6 @@
 using AspNetCoreTodo.Data;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity;
 
 public class TodoItemService : ITodoItemService
 {
@@ -10,15 +11,23 @@ public class TodoItemService : ITodoItemService
     _context = context;
   }
 
-  public async Task<TodoItem[]> GetIncompleteItemsAsync()
+  public async Task<TodoItem[]> GetIncompleteItemsAsync(IdentityUser user)
   {
-    return await _context.Items.Where(item => item.IsDone == false).ToArrayAsync();
+    return await _context.Items
+      .Where(item => item.IsDone == false && item.UserId == user.Id)
+      .ToArrayAsync();
   }
 
-  public async Task<bool> AddItemAsync(TodoItem newItem)
+  public async Task<bool> AddItemAsync(TodoItem newItem, IdentityUser user)
   {
     newItem.Id = Guid.NewGuid();
     newItem.IsDone = false;
+    newItem.UserId = user.Id;
+
+    if (newItem.DueAt == null)
+    {
+      newItem.DueAt = DateTimeOffset.Now.AddDays(3);
+    }
 
     _context.Items.Add(newItem);
 
@@ -27,10 +36,10 @@ public class TodoItemService : ITodoItemService
     return saveResult == 1;
   }
 
-  public async Task<bool> MarkDoneAsync(Guid id)
+  public async Task<bool> MarkDoneAsync(Guid id, IdentityUser user)
   {
     TodoItem? item = await _context.Items
-      .Where(item => item.Id == id)
+      .Where(item => item.Id == id && item.UserId == user.Id)
       .SingleOrDefaultAsync();
 
     if (item == null) return false;
