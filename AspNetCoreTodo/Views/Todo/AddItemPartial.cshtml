@@ -1,7 +1,13 @@
 @model TodoItem
 
-<form asp-action="AddItem" method="POST">
-  <label asp-for="Title">Add a new item:</label>
-  <input asp-for="Title">
+<form asp-action="AddItem" method="POST" class="item-form">
+  <div>
+    <label asp-for="Title">Add a new item:</label>
+    <input asp-for="Title">
+  </div>
+  <div>
+    <label asp-for="DueAt">Due At:</label>
+    <input type="date" asp-for="DueAt">
+  </div>
   <button type="submit">Add</button>
 </form>

@@ -45,3 +45,22 @@ table tr.done {
   text-decoration: line-through;
   color: #888;
 }
+
+.item-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  width: 100%;
+
+  div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  button {
+    grid-column: span 2;
+    margin-left: auto;
+    width: 150px;
+  }
+}

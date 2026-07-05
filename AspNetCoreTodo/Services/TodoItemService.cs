@@ -19,9 +19,23 @@ public class TodoItemService : ITodoItemService
   {
     newItem.Id = Guid.NewGuid();
     newItem.IsDone = false;
-    newItem.DueAt = DateTimeOffset.Now.AddDays(3);
 
     _context.Items.Add(newItem);
+
+    int saveResult = await _context.SaveChangesAsync();
+
+    return saveResult == 1;
+  }
+
+  public async Task<bool> MarkDoneAsync(Guid id)
+  {
+    TodoItem? item = await _context.Items
+      .Where(item => item.Id == id)
+      .SingleOrDefaultAsync();
+
+    if (item == null) return false;
+
+    item.IsDone = true;
 
     int saveResult = await _context.SaveChangesAsync();
 
