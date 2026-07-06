@@ -33,7 +33,7 @@ public class TodoItemService : ITodoItemService
 
     int saveResult = await _context.SaveChangesAsync();
 
-    return saveResult == 1;
+    return saveResult > 0;
   }
 
   public async Task<bool> MarkDoneAsync(Guid id, IdentityUser user)
